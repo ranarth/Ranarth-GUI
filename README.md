@@ -2,9 +2,36 @@
 
 Ranarth GUI is a clean, modern, and highly flexible Custom UI Library for Roblox. It is perfectly suited for building game plugins or executing scripts, equipped with an automatic Config system, a live 10-theme Visual Effect Engine, dynamic Layouting (Group & HStack), an Image Panel for previews, Smart Anti-Spam Notifications, Interactive Color Buttons, a Built-in Log Terminal, and highly optimized, memory-leak-free animations.
 
+**English** · [Bahasa Indonesia](README.id.md)
+
+## Themes
+
+All 10 built-in themes include a live animated background effect. Previews below are rendered from the theme definitions in `main.lua`; in game, the effects are animated in real time.
+
+<p align="center">
+  <img src="docs/images/themes/01-space.png" width="49%" alt="Space theme">
+  <img src="docs/images/themes/02-sakura.png" width="49%" alt="Sakura theme">
+</p>
+<p align="center">
+  <img src="docs/images/themes/03-cake.png" width="49%" alt="Cake theme">
+  <img src="docs/images/themes/04-retro-y2k.png" width="49%" alt="Retro Y2K theme">
+</p>
+<p align="center">
+  <img src="docs/images/themes/05-mystic-grimoire.png" width="49%" alt="Mystic Grimoire theme">
+  <img src="docs/images/themes/06-aurora-dreams.png" width="49%" alt="Aurora Dreams theme">
+</p>
+<p align="center">
+  <img src="docs/images/themes/07-matrix-code.png" width="49%" alt="Matrix Code theme">
+  <img src="docs/images/themes/08-ocean-breeze.png" width="49%" alt="Ocean Breeze theme">
+</p>
+<p align="center">
+  <img src="docs/images/themes/09-sunset-horizon.png" width="49%" alt="Sunset Horizon theme">
+  <img src="docs/images/themes/10-midnight-purple.png" width="49%" alt="Midnight Purple theme">
+</p>
+
 ---
 
-## 🚀 Installation & Loading
+## Installation & Loading
 
 Load the library directly using `loadstring`.
 
@@ -14,7 +41,7 @@ local RanarthLib = loadstring(game:HttpGet("https://github.com/ranarth/Ranarth-G
 
 ---
 
-## 🪟 1. Creating the Main Window
+## 1. Creating the Main Window
 
 Initialize the main window interface. You can set the initial theme, size, tab position, toggle keybind, configure the saving system, and toggle the anti-spam protection.
 
@@ -36,11 +63,11 @@ local Window = RanarthLib:CreateWindow({
     }
 })
 ```
-*💡 **Note:** Click the `-` button on the top right header to minimize the main panel into a freely draggable floating button.*
+***Note:** Click the `-` button on the top right header to minimize the main panel into a freely draggable floating button.*
 
 ---
 
-## 🎭 2. Live Theme System & Visual Effects Engine
+## 2. Live Theme System & Visual Effects Engine
 
 Ranarth GUI ships with **10 built-in themes** and a live Theme Visual Effects Engine that renders real-time animated backgrounds and glowing strokes using `RunService.RenderStepped`.
 
@@ -116,7 +143,7 @@ MiscTab:CreateSlider({
 
 ---
 
-## 📑 3. Tabs, Namespace & Hybrid Icon System
+## 3. Tabs, Namespace & Hybrid Icon System
 
 Tabs organize your features. Our unique **Tab Namespace System** ensures that `Flag` names won't conflict even if you use the same name in different tabs.
 
@@ -135,7 +162,7 @@ local MainTab = Window:CreateTab({
 
 ---
 
-## 🛠️ 4. Standard Elements
+## 4. Standard Elements
 
 Build your UI using any Tab variable (e.g., `MainTab`).
 
@@ -245,7 +272,7 @@ MainTab:CreateColorPicker({
 
 ---
 
-## 🎨 5. Visual & Interactive Widgets
+## 5. Visual & Interactive Widgets
 
 ### Log Terminal (Console)
 A scrollable terminal interface directly inside your UI for displaying script logs, debugging info, or visual feedback. Supports auto-scrolling, timestamps, and memory-leak protection via line limiting.
@@ -272,7 +299,7 @@ A dedicated panel designed to display a thumbnail image alongside a title and de
 
 ```lua
 local PreviewPanel = MainTab:CreateImagePanel({
-    Title = "📦 Item Preview",
+    Title = "Item Preview",
     Desc = "Enter an item ID below to view details.",
     Image = "search"
 })
@@ -307,7 +334,7 @@ MainTab:CreateSearchBar({Placeholder = "Search features..."})
 
 ---
 
-## 📦 6. Layouting (HStack & Group)
+## 6. Layouting (HStack & Group)
 
 Group your elements cleanly or align them horizontally.
 
@@ -321,7 +348,7 @@ ButtonRow:CreateButton({Name = "Button 2", Callback = function() end})
 
 ---
 
-## 🔔 7. Global Utilities
+## 7. Global Utilities
 
 ### Smart Notification (With Anti-Spam & Image Support)
 Pop up a notification. Protected by Ranarth's Anti-Spam system (max 5 on screen, 0.15s cooldown).
@@ -362,7 +389,7 @@ local myFloat = Window:CreateFloatingButton({
 
 ---
 
-## 💾 8. Configuration System & Unload
+## 8. Configuration System & Unload
 
 Automatically generates a UI section to save and load the `Flag` settings.
 ```lua
