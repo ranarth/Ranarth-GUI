@@ -407,3 +407,9 @@ Hapus UI sepenuhnya dan bersihkan semua koneksi dengan aman.
 ```lua
 RanarthLib:Unload()
 ```
+
+---
+
+## Lisensi
+
+Ranarth GUI adalah perangkat lunak bebas yang dilisensikan di bawah [GNU General Public License v3.0](LICENSE).
