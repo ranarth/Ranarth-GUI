@@ -58,6 +58,7 @@ local Window = RanarthLib:CreateWindow({
     TabPosition = "Left", -- Options: "Left" or "Top"
     ToggleKey = Enum.KeyCode.RightControl, -- Key to hide/show the GUI
     AntiSpam = true, -- Enable/Disable Notification Anti-Spam Protection
+    MinimizeIcon = nil, -- Floating minimize button icon: nil = built-in Ranarth GUI logo, "rbxassetid://123", a PNG URL, or false for the plain "TAP" text
     ConfigurationSaving = {
         Enabled = true,
         FolderName = "Ranarth_Plugin_Data",
@@ -65,7 +66,7 @@ local Window = RanarthLib:CreateWindow({
     }
 })
 ```
-***Note:** Click the `-` button on the top right header to minimize the main panel into a freely draggable floating button.*
+***Note:** Click the `-` button on the top right header to minimize the main panel into a freely draggable floating logo button. Set `MinimizeIcon` to a Roblox asset id or a PNG URL to use your own image, or `false` for the plain "TAP" text button.*
 
 ---
 

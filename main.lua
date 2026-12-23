@@ -907,17 +907,71 @@ function RanarthLib:CreateWindow(HubConfig)
     t_gui.Enabled = false 
     table.insert(RanarthLib.ScreenGuis, t_gui)
     
-    local t_btn = Instance.new("TextButton")
+    local t_btn = Instance.new("ImageButton")
     t_btn.Size = UDim2.new(0, 45, 0, 45)
     t_btn.BackgroundColor3 = Color3.fromRGB(20, 20, 25)
-    t_btn.BackgroundTransparency = 0.65 
-    t_btn.Text = "TAP"
-    t_btn.TextColor3 = Color3.fromRGB(255, 255, 255)
-    t_btn.Font = Enum.Font.GothamBlack
-    t_btn.TextSize = 16
+    t_btn.BackgroundTransparency = 0.65
+    t_btn.Image = ""
+    t_btn.ScaleType = Enum.ScaleType.Fit
+    t_btn.AutoButtonColor = false
     t_btn.Parent = t_gui
-    Instance.new("UICorner", t_btn).CornerRadius = UDim.new(1, 0) 
-    animStroke(t_btn, 1.5)
+    Instance.new("UICorner", t_btn).CornerRadius = UDim.new(1, 0)
+    local t_stroke = animStroke(t_btn, 1.5)
+
+    -- Fallback label, shown until the minimize icon image loads
+    -- (or permanently if the executor cannot load custom images).
+    local t_label = Instance.new("TextLabel")
+    t_label.Size = UDim2.new(1, 0, 1, 0)
+    t_label.BackgroundTransparency = 1
+    t_label.Text = "TAP"
+    t_label.TextColor3 = Color3.fromRGB(255, 255, 255)
+    t_label.Font = Enum.Font.GothamBlack
+    t_label.TextSize = 16
+    t_label.Parent = t_btn
+
+    -- Minimize button icon. HubConfig.MinimizeIcon accepts:
+    --   nil (default)        -> built-in Ranarth GUI logo from the repo
+    --   "rbxassetid://123"   -> any Roblox image asset
+    --   "https://.../x.png"  -> PNG downloaded once and cached via writefile
+    --   false                -> keep the plain "TAP" text button
+    local function applyMinimizeIcon(image)
+        if not image or image == "" then return end
+        t_btn.Image = image
+        t_btn.BackgroundTransparency = 1
+        t_label.Visible = false
+        if t_stroke then t_stroke.Enabled = false end
+    end
+
+    local minimizeIcon = HubConfig.MinimizeIcon
+    if minimizeIcon == nil then
+        minimizeIcon = "https://raw.githubusercontent.com/ranarth/Ranarth-GUI/main/docs/images/tap-icon.png"
+    end
+    if type(minimizeIcon) == "number" then
+        applyMinimizeIcon("rbxassetid://" .. minimizeIcon)
+    elseif type(minimizeIcon) == "string" and minimizeIcon ~= "" then
+        if minimizeIcon:match("^rbxassetid://") or minimizeIcon:match("^rbxasset://") then
+            applyMinimizeIcon(minimizeIcon)
+        elseif minimizeIcon:match("^https?://") then
+            task.spawn(function()
+                local getAsset = getcustomasset or getsynasset
+                if not (writefile and getAsset) then return end
+                local folder = "RanarthGUI"
+                local path = folder .. "/tap-icon.png"
+                local ok = pcall(function()
+                    if isfolder and not isfolder(folder) and makefolder then
+                        makefolder(folder)
+                    end
+                    if not (isfile and isfile(path)) then
+                        writefile(path, game:HttpGet(minimizeIcon))
+                    end
+                end)
+                if ok then
+                    local assetOk, asset = pcall(getAsset, path)
+                    if assetOk then applyMinimizeIcon(asset) end
+                end
+            end)
+        end
+    end
 
     local function create_header_btn(text, color, callback)
         local btn = Instance.new("TextButton")

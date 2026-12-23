@@ -58,6 +58,7 @@ local Window = RanarthLib:CreateWindow({
     TabPosition = "Left", -- Pilihan: "Left" atau "Top"
     ToggleKey = Enum.KeyCode.RightControl, -- Tombol untuk menyembunyikan/menampilkan GUI
     AntiSpam = true, -- Aktif/nonaktif proteksi Anti-Spam Notification
+    MinimizeIcon = nil, -- Ikon tombol minimize melayang: nil = logo Ranarth GUI bawaan, "rbxassetid://123", URL PNG, atau false untuk teks "TAP" biasa
     ConfigurationSaving = {
         Enabled = true,
         FolderName = "Ranarth_Plugin_Data",
@@ -65,7 +66,7 @@ local Window = RanarthLib:CreateWindow({
     }
 })
 ```
-***Catatan:** Klik tombol `-` di kanan atas header untuk meminimalkan panel utama menjadi tombol melayang yang bisa digeser bebas.*
+***Catatan:** Klik tombol `-` di kanan atas header untuk meminimalkan panel utama menjadi tombol logo melayang yang bisa digeser bebas. Isi `MinimizeIcon` dengan asset id Roblox atau URL PNG untuk memakai gambar sendiri, atau `false` untuk tombol teks "TAP" biasa.*
 
 ---
 
