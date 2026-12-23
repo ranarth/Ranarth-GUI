@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/images/tap-icon.png" alt="Ranarth GUI logo" width="180">
+</p>
+
 # Ranarth GUI Library
 
 Ranarth GUI is a clean, modern, and highly flexible Custom UI Library for Roblox. It is perfectly suited for building game plugins or executing scripts, equipped with an automatic Config system, a live 10-theme Visual Effect Engine, dynamic Layouting (Group & HStack), an Image Panel for previews, Smart Anti-Spam Notifications, Interactive Color Buttons, a Built-in Log Terminal, and highly optimized, memory-leak-free animations.
