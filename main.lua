@@ -3226,6 +3226,322 @@ function RanarthLib:CreateWindow(HubConfig)
         table.insert(activeEffectConns, RanarthLib:TrackConnection(sparkConn))
     end
 
+    local function StartSpaceStarfield()
+        local canvas = GetEffectCanvas()
+        if not canvas then return end
+
+        -- Nebula: gumpalan elips besar yang "bernapas" pelan di belakang bintang.
+        local nebulas = {}
+        local nebulaSpecs = {
+            {Pos = UDim2.new(0.78, 0, 0.16, 0), Size = UDim2.new(1.35, 0, 0.75, 0), Color = Color3.fromRGB(70, 110, 255), Base = 0.16, Phase = 0},
+            {Pos = UDim2.new(0.14, 0, 0.88, 0), Size = UDim2.new(1.2, 0, 0.7, 0), Color = Color3.fromRGB(150, 80, 255), Base = 0.13, Phase = 2.1},
+            {Pos = UDim2.new(0.5, 0, 0.55, 0), Size = UDim2.new(0.85, 0, 0.5, 0), Color = Color3.fromRGB(0, 200, 255), Base = 0.1, Phase = 4.2},
+        }
+        for _, spec in ipairs(nebulaSpecs) do
+            local nebula = Instance.new("Frame")
+            nebula.Size = spec.Size
+            nebula.SizeConstraint = Enum.SizeConstraint.RelativeYY
+            nebula.AnchorPoint = Vector2.new(0.5, 0.5)
+            nebula.Position = spec.Pos
+            nebula.BackgroundColor3 = spec.Color
+            nebula.BackgroundTransparency = 1
+            nebula.BorderSizePixel = 0
+            nebula.ZIndex = 0
+            Instance.new("UICorner", nebula).CornerRadius = UDim.new(1, 0)
+            nebula.Parent = canvas
+            table.insert(nebulas, {Obj = nebula, Base = spec.Base, Phase = spec.Phase})
+        end
+
+        -- Bintang statis yang berkelip (twinkle) dengan fase acak.
+        local stars = {}
+        for i = 1, 80 do
+            local size = math.random(15, 38) / 10
+            local star = Instance.new("Frame")
+            star.Size = UDim2.new(0, size, 0, size)
+            star.AnchorPoint = Vector2.new(0.5, 0.5)
+            star.Position = UDim2.new(math.random(), 0, math.random(), 0)
+            if math.random() > 0.75 then
+                RanarthLib:ApplyTheme(star, "BackgroundColor3", "Accent")
+            else
+                RanarthLib:ApplyTheme(star, "BackgroundColor3", "Stroke3")
+            end
+            star.BackgroundTransparency = 0.4
+            star.BorderSizePixel = 0
+            star.ZIndex = 0
+            Instance.new("UICorner", star).CornerRadius = UDim.new(1, 0)
+            star.Parent = canvas
+            table.insert(stars, {Obj = star, Phase = math.random() * math.pi * 2, Speed = math.random(8, 22) / 10})
+        end
+
+        local function spawnShootingStar()
+            local meteor = Instance.new("Frame")
+            meteor.Size = UDim2.new(0, 72, 0, 2)
+            meteor.AnchorPoint = Vector2.new(0.5, 0.5)
+            local startX = 0.45 + math.random() * 0.35
+            local startY = 0.06 + math.random() * 0.22
+            meteor.Position = UDim2.new(startX, 0, startY, 0)
+            meteor.Rotation = 24
+            RanarthLib:ApplyTheme(meteor, "BackgroundColor3", "Stroke3")
+            meteor.BackgroundTransparency = 0.15
+            meteor.BorderSizePixel = 0
+            meteor.ZIndex = 0
+            Instance.new("UICorner", meteor).CornerRadius = UDim.new(1, 0)
+            local tail = Instance.new("UIGradient", meteor)
+            tail.Transparency = NumberSequence.new({
+                NumberSequenceKeypoint.new(0, 1),
+                NumberSequenceKeypoint.new(1, 0)
+            })
+            meteor.Parent = canvas
+
+            local fallTween = tweens:Create(meteor, TweenInfo.new(0.9, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {
+                Position = UDim2.new(startX + 0.28, 0, startY + 0.22, 0),
+                BackgroundTransparency = 1
+            })
+            fallTween:Play()
+            fallTween.Completed:Connect(function() meteor:Destroy() end)
+        end
+
+        local t = 0
+        local shootTimer = math.random(25, 50) / 10
+        local spaceConn = runs.RenderStepped:Connect(function(dt)
+            t = t + dt
+            local intensity = RanarthLib.EffectSettings.Intensity
+
+            for _, nebula in ipairs(nebulas) do
+                local breathe = (math.sin(t * 0.35 + nebula.Phase) + 1) / 2
+                nebula.Obj.BackgroundTransparency = 1 - nebula.Base * (0.35 + intensity * 0.85) * (0.65 + breathe * 0.35)
+            end
+            for _, star in ipairs(stars) do
+                local twinkle = 0.55 + 0.45 * math.sin(t * star.Speed + star.Phase)
+                star.Obj.BackgroundTransparency = math.clamp(1 - (0.3 + intensity * 0.6) * twinkle, 0, 1)
+            end
+
+            shootTimer = shootTimer - dt * (0.4 + intensity)
+            if shootTimer <= 0 then
+                spawnShootingStar()
+                shootTimer = math.random(45, 95) / 10
+            end
+        end)
+        table.insert(activeEffectConns, RanarthLib:TrackConnection(spaceConn))
+    end
+
+    local function StartSakuraPetals()
+        local canvas = GetEffectCanvas()
+        if not canvas then return end
+
+        -- Pendar pink lembut di latar.
+        for _, spec in ipairs({
+            {Pos = UDim2.new(0.85, 0, 0.15, 0), Size = UDim2.new(0.9, 0, 0.9, 0)},
+            {Pos = UDim2.new(0.1, 0, 0.85, 0), Size = UDim2.new(1.1, 0, 1.1, 0)},
+        }) do
+            local glow = Instance.new("Frame")
+            glow.Size = spec.Size
+            glow.SizeConstraint = Enum.SizeConstraint.RelativeYY
+            glow.AnchorPoint = Vector2.new(0.5, 0.5)
+            glow.Position = spec.Pos
+            glow.BackgroundColor3 = Color3.fromRGB(255, 180, 205)
+            glow.BackgroundTransparency = 0.82
+            glow.BorderSizePixel = 0
+            glow.ZIndex = 0
+            Instance.new("UICorner", glow).CornerRadius = UDim.new(1, 0)
+            glow.Parent = canvas
+        end
+
+        local petalColors = {
+            Color3.fromRGB(255, 150, 185),
+            Color3.fromRGB(255, 170, 200),
+            Color3.fromRGB(255, 190, 215),
+            Color3.fromRGB(255, 130, 170),
+        }
+
+        local function spawnPetal(startY)
+            local width = math.random(10, 18)
+            local petal = Instance.new("Frame")
+            petal.Size = UDim2.new(0, width, 0, math.floor(width * 0.65))
+            petal.AnchorPoint = Vector2.new(0.5, 0.5)
+            local startX = math.random()
+            petal.Position = UDim2.new(startX, 0, startY, startY < 0 and -20 or 0)
+            petal.Rotation = math.random(-40, 40)
+            petal.BackgroundColor3 = petalColors[math.random(1, #petalColors)]
+            petal.BackgroundTransparency = math.random(15, 45) / 100
+            petal.BorderSizePixel = 0
+            petal.ZIndex = 0
+            Instance.new("UICorner", petal).CornerRadius = UDim.new(1, 0)
+            petal.Parent = canvas
+
+            local duration = math.max(1.2, (1.15 - startY) * math.random(55, 85) / 10)
+            local drift = math.random(-12, 12) / 100
+            local spin = math.random(120, 300) * (math.random() > 0.5 and 1 or -1)
+            local fallTween = tweens:Create(petal, TweenInfo.new(duration, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut), {
+                Position = UDim2.new(startX + drift, 0, 1, 26),
+                Rotation = petal.Rotation + spin,
+                BackgroundTransparency = 1
+            })
+            fallTween:Play()
+            fallTween.Completed:Connect(function() petal:Destroy() end)
+        end
+
+        -- Isi awal supaya efek langsung terlihat, tidak menunggu dari kosong.
+        for i = 1, 12 do
+            spawnPetal(math.random() * 0.95)
+        end
+
+        local spawnTimer = 0
+        local sakuraConn = runs.RenderStepped:Connect(function(dt)
+            local intensity = RanarthLib.EffectSettings.Intensity
+            spawnTimer = spawnTimer - dt
+            if spawnTimer <= 0 then
+                spawnPetal(-0.05)
+                spawnTimer = 1.4 - intensity * 0.9
+            end
+        end)
+        table.insert(activeEffectConns, RanarthLib:TrackConnection(sakuraConn))
+    end
+
+    local function StartCakeSprinkles()
+        local canvas = GetEffectCanvas()
+        if not canvas then return end
+
+        -- Lelehan krim menggantung dari bawah header.
+        for i = 0, 8 do
+            local drip = Instance.new("Frame")
+            drip.Size = UDim2.new(0.16, 0, 0, math.random(26, 54))
+            drip.AnchorPoint = Vector2.new(0.5, 0)
+            drip.Position = UDim2.new((i + 0.5) / 9, 0, 0, 28)
+            drip.BackgroundColor3 = Color3.fromRGB(255, 244, 226)
+            drip.BackgroundTransparency = 0.35
+            drip.BorderSizePixel = 0
+            drip.ZIndex = 0
+            Instance.new("UICorner", drip).CornerRadius = UDim.new(1, 0)
+            drip.Parent = canvas
+        end
+
+        -- Sprinkles warna-warni tersebar, berkelip pelan bergantian.
+        local sprinkleColors = {
+            Color3.fromRGB(255, 140, 170),
+            Color3.fromRGB(196, 130, 74),
+            Color3.fromRGB(140, 200, 160),
+            Color3.fromRGB(120, 170, 255),
+            Color3.fromRGB(255, 205, 90),
+        }
+        local sprinkles = {}
+        for i = 1, 70 do
+            local sprinkle = Instance.new("Frame")
+            sprinkle.Size = UDim2.new(0, math.random(9, 15), 0, 4)
+            sprinkle.AnchorPoint = Vector2.new(0.5, 0.5)
+            sprinkle.Position = UDim2.new(math.random(), 0, math.random(), 0)
+            sprinkle.Rotation = math.random(0, 180)
+            sprinkle.BackgroundColor3 = sprinkleColors[math.random(1, #sprinkleColors)]
+            sprinkle.BackgroundTransparency = 0.3
+            sprinkle.BorderSizePixel = 0
+            sprinkle.ZIndex = 0
+            Instance.new("UICorner", sprinkle).CornerRadius = UDim.new(1, 0)
+            sprinkle.Parent = canvas
+            table.insert(sprinkles, {Obj = sprinkle, Phase = math.random() * math.pi * 2})
+        end
+
+        local t = 0
+        local cakeConn = runs.RenderStepped:Connect(function(dt)
+            t = t + dt
+            local intensity = RanarthLib.EffectSettings.Intensity
+            for _, sprinkle in ipairs(sprinkles) do
+                local twinkle = 0.6 + 0.4 * math.sin(t * 1.6 + sprinkle.Phase)
+                sprinkle.Obj.BackgroundTransparency = math.clamp(1 - (0.35 + intensity * 0.55) * twinkle, 0, 1)
+            end
+        end)
+        table.insert(activeEffectConns, RanarthLib:TrackConnection(cakeConn))
+    end
+
+    local function StartRetroY2KGrid()
+        local canvas = GetEffectCanvas()
+        if not canvas then return end
+
+        -- Grid biru muda ala Y2K; garis dibuat sampai ukuran window maksimum
+        -- (1200x800) dan terpotong rapi oleh EffectContainer.
+        for x = 44, 1188, 44 do
+            local line = Instance.new("Frame")
+            line.Size = UDim2.new(0, 1, 1, 0)
+            line.Position = UDim2.new(0, x, 0, 0)
+            RanarthLib:ApplyTheme(line, "BackgroundColor3", "Stroke1")
+            line.BackgroundTransparency = 0.62
+            line.BorderSizePixel = 0
+            line.ZIndex = 0
+            line.Parent = canvas
+        end
+        for y = 44, 792, 44 do
+            local line = Instance.new("Frame")
+            line.Size = UDim2.new(1, 0, 0, 1)
+            line.Position = UDim2.new(0, 0, 0, y)
+            RanarthLib:ApplyTheme(line, "BackgroundColor3", "Stroke1")
+            line.BackgroundTransparency = 0.62
+            line.BorderSizePixel = 0
+            line.ZIndex = 0
+            line.Parent = canvas
+        end
+
+        -- Lingkaran outline pink/cyan sebagai aksen.
+        for _, spec in ipairs({
+            {Pos = UDim2.new(0.86, 0, 0.18, 0), Diameter = 84, Key = "Stroke2"},
+            {Pos = UDim2.new(0.1, 0, 0.84, 0), Diameter = 58, Key = "Accent"},
+        }) do
+            local ring = Instance.new("Frame")
+            ring.Size = UDim2.new(0, spec.Diameter, 0, spec.Diameter)
+            ring.AnchorPoint = Vector2.new(0.5, 0.5)
+            ring.Position = spec.Pos
+            ring.BackgroundTransparency = 1
+            ring.ZIndex = 0
+            Instance.new("UICorner", ring).CornerRadius = UDim.new(1, 0)
+            local stroke = Instance.new("UIStroke", ring)
+            stroke.Thickness = 2.5
+            stroke.Transparency = 0.35
+            RanarthLib:ApplyTheme(stroke, "Color", spec.Key)
+            ring.Parent = canvas
+        end
+
+        local sparkleKeys = {"Stroke2", "Accent", "Stroke3"}
+        local function spawnSparkle()
+            local size = math.random(12, 24)
+            local spark = applyIcon(canvas, "sparkles", true)
+            if not spark then return end
+            spark.Size = UDim2.new(0, size, 0, size)
+            spark.AnchorPoint = Vector2.new(0.5, 0.5)
+            spark.Position = UDim2.new(math.random(), 0, math.random(), 0)
+            RanarthLib:ApplyTheme(spark, "ImageColor3", sparkleKeys[math.random(1, #sparkleKeys)])
+            spark.ImageTransparency = 1
+            spark.ZIndex = 0
+
+            local intensity = RanarthLib.EffectSettings.Intensity
+            local peakT = 1 - (0.45 + intensity * 0.45)
+            local duration = math.random(24, 44) / 10
+            local inTween = tweens:Create(spark, TweenInfo.new(duration * 0.35, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+                ImageTransparency = peakT,
+                Rotation = math.random(-35, 35)
+            })
+            local outTween = tweens:Create(spark, TweenInfo.new(duration * 0.65, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {
+                ImageTransparency = 1,
+                Rotation = spark.Rotation + math.random(-35, 35)
+            })
+            inTween:Play()
+            inTween.Completed:Connect(function() outTween:Play() end)
+            outTween.Completed:Connect(function() spark:Destroy() end)
+        end
+
+        for i = 1, 7 do
+            spawnSparkle()
+        end
+
+        local spawnTimer = 0
+        local retroConn = runs.RenderStepped:Connect(function(dt)
+            local intensity = RanarthLib.EffectSettings.Intensity
+            spawnTimer = spawnTimer - dt
+            if spawnTimer <= 0 then
+                spawnSparkle()
+                spawnTimer = 1.6 - intensity * 1.0
+            end
+        end)
+        table.insert(activeEffectConns, RanarthLib:TrackConnection(retroConn))
+    end
+
     local function ApplyThemeEffect()
         if not RanarthLib.EffectSettings.Enabled then return end
 
@@ -3234,7 +3550,15 @@ function RanarthLib:CreateWindow(HubConfig)
             if data == RanarthLib.CurrentTheme then currentThemeName = name break end
         end
 
-        if currentThemeName == "Aurora Dreams" then
+        if currentThemeName == "Space" then
+            StartSpaceStarfield()
+        elseif currentThemeName == "Sakura" then
+            StartSakuraPetals()
+        elseif currentThemeName == "Cake" then
+            StartCakeSprinkles()
+        elseif currentThemeName == "Retro Y2K" then
+            StartRetroY2KGrid()
+        elseif currentThemeName == "Aurora Dreams" then
             StartAuroraParticles()
         elseif currentThemeName == "Matrix Code" then
             StartMatrixRain()

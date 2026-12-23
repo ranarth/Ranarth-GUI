@@ -45,10 +45,10 @@ local Window = RanarthLib:CreateWindow({
 Ranarth GUI ships with **10 built-in themes** and a live Theme Visual Effects Engine that renders real-time animated backgrounds and glowing strokes using `RunService.RenderStepped`.
 
 ### Available Built-in Themes:
-1. `"Space"` (Default dark neon blue space)
-2. `"Sakura"` (Soft pink cherry blossom palette)
-3. `"Cake"` (Warm pastel brown / dessert theme)
-4. `"Retro Y2K"` (Y2K aesthetic blue-white softy)
+1. `"Space"` (Default dark neon blue space with twinkling starfield, breathing nebula, and shooting stars)
+2. `"Sakura"` (Soft pink cherry blossom palette with falling petals)
+3. `"Cake"` (Warm pastel brown / dessert theme with cream drips and twinkling sprinkles)
+4. `"Retro Y2K"` (Y2K aesthetic blue-white softy with grid lines and sparkles)
 5. `"Mystic Grimoire"` (Ancient magic circle with rotating spell rings, Greek runes, and floating sparkles)
 6. `"Aurora Dreams"` (Soft ambient gradient with rising glowing orb particles)
 7. `"Matrix Code"` (Falling vertical matrix rain of Lua code tokens)
