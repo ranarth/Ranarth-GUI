@@ -3408,26 +3408,28 @@ function RanarthLib:CreateWindow(HubConfig)
             drip.Size = UDim2.new(0.16, 0, 0, math.random(26, 54))
             drip.AnchorPoint = Vector2.new(0.5, 0)
             drip.Position = UDim2.new((i + 0.5) / 9, 0, 0, 28)
-            drip.BackgroundColor3 = Color3.fromRGB(255, 244, 226)
-            drip.BackgroundTransparency = 0.35
+            drip.BackgroundColor3 = Color3.fromRGB(255, 252, 246)
+            drip.BackgroundTransparency = 0.12
             drip.BorderSizePixel = 0
             drip.ZIndex = 0
             Instance.new("UICorner", drip).CornerRadius = UDim.new(1, 0)
             drip.Parent = canvas
         end
 
-        -- Sprinkles warna-warni tersebar, berkelip pelan bergantian.
+        -- Sprinkles pastel yang jarang dan kecil, berkelip pelan bergantian.
+        -- Sengaja dibuat sangat subtle supaya latar putih krem Cake tetap
+        -- dominan dan tidak terlihat berubah warna.
         local sprinkleColors = {
-            Color3.fromRGB(255, 140, 170),
-            Color3.fromRGB(196, 130, 74),
-            Color3.fromRGB(140, 200, 160),
-            Color3.fromRGB(120, 170, 255),
-            Color3.fromRGB(255, 205, 90),
+            Color3.fromRGB(255, 190, 205),
+            Color3.fromRGB(225, 195, 160),
+            Color3.fromRGB(190, 225, 200),
+            Color3.fromRGB(190, 210, 250),
+            Color3.fromRGB(255, 230, 180),
         }
         local sprinkles = {}
-        for i = 1, 70 do
+        for i = 1, 18 do
             local sprinkle = Instance.new("Frame")
-            sprinkle.Size = UDim2.new(0, math.random(9, 15), 0, 4)
+            sprinkle.Size = UDim2.new(0, math.random(7, 11), 0, 3)
             sprinkle.AnchorPoint = Vector2.new(0.5, 0.5)
             sprinkle.Position = UDim2.new(math.random(), 0, math.random(), 0)
             sprinkle.Rotation = math.random(0, 180)
@@ -3446,7 +3448,7 @@ function RanarthLib:CreateWindow(HubConfig)
             local intensity = RanarthLib.EffectSettings.Intensity
             for _, sprinkle in ipairs(sprinkles) do
                 local twinkle = 0.6 + 0.4 * math.sin(t * 1.6 + sprinkle.Phase)
-                sprinkle.Obj.BackgroundTransparency = math.clamp(1 - (0.35 + intensity * 0.55) * twinkle, 0, 1)
+                sprinkle.Obj.BackgroundTransparency = math.clamp(1 - (0.18 + intensity * 0.32) * twinkle, 0, 1)
             end
         end)
         table.insert(activeEffectConns, RanarthLib:TrackConnection(cakeConn))

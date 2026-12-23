@@ -47,7 +47,7 @@ Ranarth GUI ships with **10 built-in themes** and a live Theme Visual Effects En
 ### Available Built-in Themes:
 1. `"Space"` (Default dark neon blue space with twinkling starfield, breathing nebula, and shooting stars)
 2. `"Sakura"` (Soft pink cherry blossom palette with falling petals)
-3. `"Cake"` (Warm pastel brown / dessert theme with cream drips and twinkling sprinkles)
+3. `"Cake"` (Warm pastel brown / dessert theme with white-cream drips and sparse pastel sprinkles on a white-cream background)
 4. `"Retro Y2K"` (Y2K aesthetic blue-white softy with grid lines and sparkles)
 5. `"Mystic Grimoire"` (Ancient magic circle with rotating spell rings, Greek runes, and floating sparkles)
 6. `"Aurora Dreams"` (Soft ambient gradient with rising glowing orb particles)
