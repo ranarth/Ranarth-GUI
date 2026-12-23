@@ -8,26 +8,28 @@ Ranarth GUI is a clean, modern, and highly flexible Custom UI Library for Roblox
 
 All 10 built-in themes include a live animated background effect. Previews below are rendered from the theme definitions in `main.lua`; in game, the effects are animated in real time.
 
-<p align="center">
-  <img src="docs/images/themes/01-space.png" width="49%" alt="Space theme">
-  <img src="docs/images/themes/02-sakura.png" width="49%" alt="Sakura theme">
-</p>
-<p align="center">
-  <img src="docs/images/themes/03-cake.png" width="49%" alt="Cake theme">
-  <img src="docs/images/themes/04-retro-y2k.png" width="49%" alt="Retro Y2K theme">
-</p>
-<p align="center">
-  <img src="docs/images/themes/05-mystic-grimoire.png" width="49%" alt="Mystic Grimoire theme">
-  <img src="docs/images/themes/06-aurora-dreams.png" width="49%" alt="Aurora Dreams theme">
-</p>
-<p align="center">
-  <img src="docs/images/themes/07-matrix-code.png" width="49%" alt="Matrix Code theme">
-  <img src="docs/images/themes/08-ocean-breeze.png" width="49%" alt="Ocean Breeze theme">
-</p>
-<p align="center">
-  <img src="docs/images/themes/09-sunset-horizon.png" width="49%" alt="Sunset Horizon theme">
-  <img src="docs/images/themes/10-midnight-purple.png" width="49%" alt="Midnight Purple theme">
-</p>
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="docs/images/themes/01-space.jpg" alt="Space theme"><br><b>Space</b></td>
+    <td align="center" width="50%"><img src="docs/images/themes/02-sakura.jpg" alt="Sakura theme"><br><b>Sakura</b></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="docs/images/themes/03-cake.jpg" alt="Cake theme"><br><b>Cake</b></td>
+    <td align="center" width="50%"><img src="docs/images/themes/04-retro-y2k.jpg" alt="Retro Y2K theme"><br><b>Retro Y2K</b></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="docs/images/themes/05-mystic-grimoire.jpg" alt="Mystic Grimoire theme"><br><b>Mystic Grimoire</b></td>
+    <td align="center" width="50%"><img src="docs/images/themes/06-aurora-dreams.jpg" alt="Aurora Dreams theme"><br><b>Aurora Dreams</b></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="docs/images/themes/07-matrix-code.jpg" alt="Matrix Code theme"><br><b>Matrix Code</b></td>
+    <td align="center" width="50%"><img src="docs/images/themes/08-ocean-breeze.jpg" alt="Ocean Breeze theme"><br><b>Ocean Breeze</b></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="docs/images/themes/09-sunset-horizon.jpg" alt="Sunset Horizon theme"><br><b>Sunset Horizon</b></td>
+    <td align="center" width="50%"><img src="docs/images/themes/10-midnight-purple.jpg" alt="Midnight Purple theme"><br><b>Midnight Purple</b></td>
+  </tr>
+</table>
 
 ---
 
